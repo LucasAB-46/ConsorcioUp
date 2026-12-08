@@ -1,12 +1,10 @@
 import React from 'react';
-import { FileText, Receipt, Bell, Smartphone, LogIn } from 'lucide-react';
-
-const SISTEMA_URL = 'https://sistema.consorcioup.com.ar/';
+import { FileText, Receipt, ClipboardCheck, Smartphone } from 'lucide-react';
 
 const features = [
   { icon: <Receipt className="w-6 h-6" />, title: 'Expensas online', text: 'Cada propietario ve su liquidación y su estado de cuenta, sin esperar el papel.' },
   { icon: <FileText className="w-6 h-6" />, title: 'Documentación siempre a mano', text: 'Actas, comprobantes y gastos del consorcio ordenados y disponibles.' },
-  { icon: <Bell className="w-6 h-6" />, title: 'Reclamos con seguimiento', text: 'Cargás un reclamo y ves en qué estado está, sin perseguir a nadie por teléfono.' },
+  { icon: <ClipboardCheck className="w-6 h-6" />, title: 'Todo queda registrado', text: 'Cada gasto y movimiento del consorcio queda asentado y se puede consultar.' },
   { icon: <Smartphone className="w-6 h-6" />, title: 'Desde el celular', text: 'Funciona en cualquier dispositivo, a cualquier hora.' },
 ];
 
@@ -25,12 +23,10 @@ const Sistema: React.FC = () => {
               cada propietario puede entrar y ver qué se paga, cuánto y por qué.
             </p>
             <a
-              href={SISTEMA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contacto"
               className="inline-flex items-center gap-2 bg-white text-brand-dark px-8 py-4 rounded-full font-bold hover:bg-gray-200 transition-all uppercase"
             >
-              <LogIn className="w-5 h-5" /> Acceso Propietarios
+              Quiero una demo
             </a>
           </div>
 

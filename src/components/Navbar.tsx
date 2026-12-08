@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, LogIn } from 'lucide-react';
-
-export const SISTEMA_URL = 'https://sistema.consorcioup.com.ar/';
+import { Menu, X } from 'lucide-react';
 
 const links = [
   { href: '#servicios', label: 'Servicios' },
@@ -35,14 +33,6 @@ const Navbar: React.FC = () => {
               </a>
             ))}
             <a
-              href={SISTEMA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-white border border-white/20 px-4 py-2 rounded-lg font-medium hover:bg-white/10 transition-all"
-            >
-              <LogIn className="w-4 h-4" /> Acceso Propietarios
-            </a>
-            <a
               href="#contacto"
               className="bg-brand-red text-white px-5 py-2 rounded-lg font-bold hover:bg-red-700 transition-all shadow-lg shadow-brand-red/20"
             >
@@ -72,16 +62,7 @@ const Navbar: React.FC = () => {
               {l.label}
             </a>
           ))}
-          <a
-            href={SISTEMA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={close}
-            className="flex items-center justify-center gap-2 mt-4 text-white border border-white/20 py-3 rounded-lg font-medium"
-          >
-            <LogIn className="w-5 h-5" /> Acceso Propietarios
-          </a>
-          <a href="#contacto" onClick={close} className="block text-center bg-brand-red text-white py-3 rounded-lg font-bold mt-3">
+          <a href="#contacto" onClick={close} className="block text-center bg-brand-red text-white py-3 rounded-lg font-bold mt-4">
             Pedir Presupuesto
           </a>
         </div>
