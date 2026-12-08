@@ -2,7 +2,10 @@
 import Navbar from '../components/Navbar';
 import Hero from '../sections/Hero';
 import Services from '../sections/Services';
+import Sistema from '../sections/Sistema';
 import About from '../sections/About';
+import Proceso from '../sections/Proceso';
+import FAQ, { faqs } from '../sections/FAQ';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
@@ -10,50 +13,90 @@ import '../styles/global.css';
 
 // Datos para SEO
 const title = "Consorcio Up - Administración de Consorcios en CABA";
-const description = "Gestión profesional, transparente y eficiente para edificios en Buenos Aires. Liderado por la Dra. Aldana Freitas Abuin y Lucas.";
-const siteUrl = "https://tu-url-de-vercel.vercel.app"; // Reemplaza con tu URL real
-const ogImage = "/hero-bg.jpg"; // La foto de Puerto Madero se verá en la vista previa
+const description = "Administración de consorcios en CABA con respaldo legal y gestión digital. Expensas claras, documentación online y trato directo. Liderado por la Dra. Aldana Fleitas Abuin y Lucas.";
+const siteUrl = new URL('/', Astro.site).href;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
+
+// Datos estructurados para Google (negocio local + preguntas frecuentes)
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "ProfessionalService",
+		"name": "Consorcio Up",
+		"description": description,
+		"url": siteUrl,
+		"image": ogImage,
+		"logo": new URL('/logo.jpg', Astro.site).href,
+		"telephone": "+54 9 11 2407-6677",
+		"email": "consultas.consorcio.up@gmail.com",
+		"areaServed": { "@type": "City", "name": "Ciudad Autónoma de Buenos Aires" },
+		"address": { "@type": "PostalAddress", "addressLocality": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR" },
+		"sameAs": ["https://www.instagram.com/consorcio.up"]
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": faqs.map((f) => ({
+			"@type": "Question",
+			"name": f.q,
+			"acceptedAnswer": { "@type": "Answer", "text": f.a }
+		}))
+	}
+];
 ---
 
-<html lang="es">
+<html lang="es-AR">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/jpg" href="/logo.jpg" />
-		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/favicon-48.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#0A0A0A" />
 
 		<meta name="google-site-verification" content="z89kP58kYlr04iomLPys2POfgLGX15QXK8OwDxg3NO4" />
-		
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={siteUrl} />
 
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:site_name" content="Consorcio Up" />
 		<meta property="og:url" content={siteUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 
+		<link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 	<body class="bg-brand-dark min-h-screen font-sans">
-		<Navbar />
-		
+		<Navbar client:load />
+
 		<main>
 			<Hero />
 			<Services />
+			<Sistema />
 			<About />
-			<Contact />
+			<Proceso />
+			<FAQ client:visible />
+			<Contact client:visible />
 		</main>
 
 		<Footer />
-		
+
 		<WhatsAppButton client:visible />
 	</body>
 </html>

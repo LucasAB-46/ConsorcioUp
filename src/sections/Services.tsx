@@ -1,5 +1,4 @@
 import React from 'react';
-// Cambiamos 'Tool' por 'Wrench' que sí existe en Lucide
 import { ShieldCheck, Receipt, Wrench, Users, Search, Clock } from 'lucide-react';
 
 const Services: React.FC = () => {
@@ -15,14 +14,14 @@ const Services: React.FC = () => {
       description: "Emisión puntual y clara, con múltiples medios de pago integrados para los vecinos."
     },
     {
-      icon: <Wrench size={32} />, // Icono corregido aquí
+      icon: <Wrench size={32} />,
       title: "Mantenimiento Preventivo",
       description: "Coordinación con proveedores técnicos calificados para cuidar el valor de su propiedad."
     },
     {
       icon: <Users size={32} />,
-      title: "Atención de Aldana & Lucas",
-      description: "Trato directo y personal con los administradores. Sin intermediarios ni demoras."
+      title: "Trato Directo",
+      description: "Hablás directamente con Aldana y Lucas, los administradores. Sin intermediarios ni demoras."
     },
     {
       icon: <Search size={32} />,

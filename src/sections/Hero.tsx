@@ -3,24 +3,26 @@ import React from 'react';
 const Hero = () => {
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
-      {/* Imagen de Fondo de Puerto Madero */}
+      {/* Imagen de fondo (Puerto Madero), optimizada en WebP */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/hero-bg.jpg" 
-          alt="Administración de Consorcios en Buenos Aires" 
+          src="/hero-bg.webp"
+          alt="Edificios de Buenos Aires"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover opacity-50"
         />
         {/* Capa de oscurecimiento para legibilidad */}
         <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/60 via-transparent to-brand-dark"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-        <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase italic">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 text-center">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase italic break-words">
           Administración <br />
           <span className="text-brand-red">Transparente</span>
         </h1>
         
-        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto font-light">
+        <p className="text-lg md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto font-light">
           Gestión profesional en CABA liderada por <strong className="text-white">Aldana & Lucas</strong>. Elevamos la administración de tu edificio al siguiente nivel.
         </p>
 

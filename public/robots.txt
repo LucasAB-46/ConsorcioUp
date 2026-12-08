@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: Sitemap: https://consorcio-up-w5am.vercel.app/sitemap-index.xml
+Sitemap: https://www.consorcioup.com.ar/sitemap-index.xml

@@ -16,7 +16,7 @@ const About = () => {
               En <strong className="text-brand-dark">Consorcio Up</strong>, unimos dos pilares fundamentales para la administración moderna: la <strong>seguridad jurídica</strong> y la <strong>innovación tecnológica</strong>.
             </p>
             <p>
-              Nuestro equipo está liderado por la <strong>Dra. Aldana Freitas Abuin</strong>, abogada especializada, aportando un respaldo legal sólido en cada decisión, y <strong>Lucas</strong>, experto en sistemas, garantizando procesos ágiles, digitales y transparentes.
+              Nuestro equipo está liderado por la <strong>Dra. Aldana Fleitas Abuin</strong>, abogada especializada, aportando un respaldo legal sólido en cada decisión, y <strong>Lucas</strong>, experto en sistemas, garantizando procesos ágiles, digitales y transparentes.
             </p>
             <p className="bg-brand-dark text-white p-6 rounded-2xl italic shadow-xl">
               "No solo administramos edificios; elevamos la calidad de vida de los vecinos mediante una gestión presente, honesta y eficiente."

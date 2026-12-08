@@ -1,7 +1,35 @@
-import React from 'react';
-import { Mail, Phone, MapPin, Instagram } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Instagram, CheckCircle } from 'lucide-react';
+
+const FORMSPREE_URL = 'https://formspree.io/f/xdalnnoo';
+
+type Estado = 'idle' | 'enviando' | 'ok' | 'error';
 
 const Contact = () => {
+  const [estado, setEstado] = useState<Estado>('idle');
+
+  // Envía el formulario a Formspree sin salir de la página
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setEstado('enviando');
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        setEstado('ok');
+      } else {
+        setEstado('error');
+      }
+    } catch {
+      setEstado('error');
+    }
+  };
+
   return (
     <section id="contacto" className="py-24 bg-brand-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,26 +112,43 @@ const Contact = () => {
 
           {/* Columna del Formulario (Blanca) */}
           <div className="md:w-7/12 p-12 bg-white">
-            <form 
-              action="https://formspree.io/f/xdalnnoo" 
+            {estado === 'ok' ? (
+              <div className="h-full flex flex-col items-center justify-center text-center py-12" role="status">
+                <CheckCircle className="w-16 h-16 text-green-600 mb-6" />
+                <h3 className="text-2xl font-black text-brand-dark mb-3">¡Gracias por escribirnos!</h3>
+                <p className="text-gray-600 mb-8">Recibimos tu consulta y te respondemos a la brevedad.</p>
+                <button type="button" onClick={() => setEstado('idle')} className="text-brand-red font-bold hover:underline">
+                  Enviar otra consulta
+                </button>
+              </div>
+            ) : (
+            <form
+              action={FORMSPREE_URL}
               method="POST"
+              onSubmit={handleSubmit}
               className="space-y-6"
             >
+              {/* Campo trampa anti-spam (Formspree lo ignora si viene vacío) */}
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+              <input type="hidden" name="_subject" value="Nueva consulta desde consorcioup.com.ar" />
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
+                <label htmlFor="cf-nombre" className="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
                 <input 
                   type="text" 
+                  id="cf-nombre"
                   name="nombre"
                   required
+                  autoComplete="name"
                   placeholder="Tu nombre"
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition-all text-gray-900"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Dirección del Edificio</label>
+                <label htmlFor="cf-direccion" className="block text-sm font-medium text-gray-700 mb-2">Dirección del Edificio</label>
                 <input 
                   type="text" 
+                  id="cf-direccion"
                   name="direccion"
                   required
                   placeholder="Ej: Av. Rivadavia 1234"
@@ -112,9 +157,10 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Email o WhatsApp de contacto</label>
+                <label htmlFor="cf-contacto" className="block text-sm font-medium text-gray-700 mb-2">Email o WhatsApp de contacto</label>
                 <input 
                   type="text" 
+                  id="cf-contacto"
                   name="contacto"
                   required
                   placeholder="Para poder responderte"
@@ -123,8 +169,9 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Tu Mensaje</label>
+                <label htmlFor="cf-mensaje" className="block text-sm font-medium text-gray-700 mb-2">Tu Mensaje</label>
                 <textarea 
+                  id="cf-mensaje"
                   name="mensaje"
                   rows={4}
                   placeholder="Contanos qué necesita tu consorcio..."
@@ -132,13 +179,21 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button 
-                type="submit" 
-                className="w-full bg-black text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-black/10"
+              {estado === 'error' && (
+                <p className="text-red-600 text-sm" role="alert">
+                  No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={estado === 'enviando'}
+                className="w-full disabled:opacity-60 bg-black text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-black/10"
               >
-                Enviar Mensaje
+                {estado === 'enviando' ? 'Enviando...' : 'Enviar Mensaje'}
               </button>
             </form>
+            )}
           </div>
         </div>
       </div>
