@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Receipt, Wrench, Users, Search, Clock } from 'lucide-react';
+import { ShieldCheck, Receipt, Wrench, Users, Search } from 'lucide-react';
 
 const Services: React.FC = () => {
   const allServices = [
@@ -11,12 +11,12 @@ const Services: React.FC = () => {
     {
       icon: <Receipt size={32} />,
       title: "Liquidación de Expensas",
-      description: "Emisión puntual y clara, con múltiples medios de pago integrados para los vecinos."
+      description: "Emisión puntual y clara, con la posibilidad de pagar online para los vecinos."
     },
     {
       icon: <Wrench size={32} />,
       title: "Mantenimiento Preventivo",
-      description: "Coordinación con proveedores técnicos calificados para cuidar el valor de su propiedad."
+      description: "Coordinación con proveedores técnicos calificados para cuidar el valor de tu propiedad."
     },
     {
       icon: <Users size={32} />,
@@ -27,11 +27,6 @@ const Services: React.FC = () => {
       icon: <Search size={32} />,
       title: "Auditorías de Gastos",
       description: "Analizamos cada rubro para optimizar los costos fijos y reducir el valor de las expensas."
-    },
-    {
-      icon: <Clock size={32} />,
-      title: "Guardia de Emergencias",
-      description: "Estamos presentes ante cualquier urgencia técnica fuera de los horarios administrativos."
     }
   ];
 
@@ -45,11 +40,11 @@ const Services: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {allServices.map((service, index) => (
             <div 
               key={index} 
-              className="bg-brand-gray/50 p-8 rounded-2xl border border-white/5 hover:border-brand-red/40 transition-all group"
+              className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] bg-brand-gray/50 p-8 rounded-2xl border border-white/5 hover:border-brand-red/40 transition-all group"
             >
               <div className="text-brand-red mb-6 group-hover:scale-110 transition-transform duration-300">
                 {service.icon}

@@ -23,7 +23,7 @@ const Hero = () => {
         </h1>
         
         <p className="text-lg md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto font-light">
-          Gestión profesional en CABA liderada por <strong className="text-white">Aldana & Lucas</strong>. Elevamos la administración de tu edificio al siguiente nivel.
+          Gestión profesional en CABA liderada por <strong className="text-white">Aldana y Lucas</strong>. Elevamos la administración de tu edificio al siguiente nivel.
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 justify-center">

@@ -18,7 +18,11 @@ const Footer: React.FC = () => {
         <p className="text-gray-400 text-sm max-w-md">
           Gestión profesional, transparente y eficiente para consorcios en CABA.
           <br />
-          Aldana & Lucas.
+          Aldana y Lucas.
+        </p>
+
+        <p className="text-gray-500 text-xs">
+          Dra. Aldana Fleitas Abuin · Administradora habilitada · Tomo 141 Folio 685
         </p>
 
         <p className="text-brand-gray text-xs mt-4">

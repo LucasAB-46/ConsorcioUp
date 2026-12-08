@@ -20,6 +20,7 @@ const About = () => {
             </p>
             <p className="bg-brand-dark text-white p-6 rounded-2xl italic shadow-xl">
               "No solo administramos edificios; elevamos la calidad de vida de los vecinos mediante una gestión presente, honesta y eficiente."
+              <span className="block mt-3 text-sm not-italic text-gray-400">— Equipo Consorcio Up</span>
             </p>
           </div>
 
@@ -29,7 +30,7 @@ const About = () => {
                 <Scale className="text-brand-red w-8 h-8" />
                 <h3 className="font-bold text-xl text-brand-dark uppercase">Respaldo Legal</h3>
               </div>
-              <p className="text-gray-600">Asesoramiento jurídico integral para prevenir conflictos y asegurar el cumplimiento de todas las normativas vigentes.</p>
+              <p className="text-gray-600">Asesoramiento jurídico integral para prevenir conflictos y una gestión conforme a la normativa vigente.</p>
             </div>
 
             <div className="bg-gray-50 p-8 rounded-2xl border-l-8 border-brand-dark shadow-sm">
